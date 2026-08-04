@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light theme (default). Dark values live in values-night/colors.xml. -->
+    <color name="bg_top">#FAF7FF</color>
+    <color name="bg_mid">#F0E9FE</color>
+    <color name="bg_bottom_mid">#E6D9FC</color>
+    <color name="bg_bottom">#DCCCFA</color>
+
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_light">#F2ECFB</color>
+    <color name="surface_elevated">#FFFFFF</color>
+
+    <color name="accent_start">#8E2DE2</color>
+    <color name="accent_mid">#6A15D8</color>
+    <color name="accent_end">#4A00E0</color>
+
+    <color name="accent_pink">#FF4E9D</color>
+    <color name="accent_pink_deep">#E0257A</color>
+    <color name="gold">#D99400</color>
+
+    <color name="accent_glow">#338E2DE2</color>
+
+    <color name="bubble_user_start">#8E2DE2</color>
+    <color name="bubble_user_mid">#7015D0</color>
+    <color name="bubble_user_end">#4A00E0</color>
+    <color name="bubble_bot">#F4EFFC</color>
+    <color name="bubble_bot_end">#EBE1FA</color>
+    <color name="bubble_bot_border">#DED2F7</color>
+
+    <color name="text_primary">#1A1440</color>
+    <color name="text_secondary">#4A4470</color>
+    <color name="text_hint">#948FB8</color>
+
+    <color name="input_bg">#FFFFFF</color>
+    <color name="divider">#E2D9F4</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+
+    <color name="colorPrimary">#8E2DE2</color>
+    <color name="colorPrimaryDark">#0F0C29</color>
+    <color name="colorAccent">#FF4E9D</color>
+</resources>

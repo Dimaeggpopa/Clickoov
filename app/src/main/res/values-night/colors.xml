@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark theme - deep cinematic gradient -->
+    <color name="bg_top">#0A0820</color>
+    <color name="bg_mid">#1A1440</color>
+    <color name="bg_bottom_mid">#2B1F5E</color>
+    <color name="bg_bottom">#3B1E6E</color>
+
+    <color name="surface">#1E1B3A</color>
+    <color name="surface_light">#2A2650</color>
+    <color name="surface_elevated">#262048</color>
+
+    <color name="accent_start">#9D3DF2</color>
+    <color name="accent_mid">#6E1FE0</color>
+    <color name="accent_end">#3D00C4</color>
+
+    <color name="accent_pink">#FF4E9D</color>
+    <color name="accent_pink_deep">#E0257A</color>
+    <color name="gold">#FFC857</color>
+
+    <color name="accent_glow">#4D9D3DF2</color>
+
+    <color name="bubble_user_start">#9D3DF2</color>
+    <color name="bubble_user_mid">#7A1FE8</color>
+    <color name="bubble_user_end">#3D00C4</color>
+    <color name="bubble_bot">#252047</color>
+    <color name="bubble_bot_end">#1E1A3D</color>
+    <color name="bubble_bot_border">#453D80</color>
+
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#C2BCE8</color>
+    <color name="text_hint">#8A84B8</color>
+
+    <color name="input_bg">#241F49</color>
+    <color name="divider">#3A3570</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+
+    <color name="colorPrimary">#8E2DE2</color>
+    <color name="colorPrimaryDark">#0F0C29</color>
+    <color name="colorAccent">#FF4E9D</color>
+</resources>

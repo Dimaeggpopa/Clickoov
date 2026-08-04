@@ -1,0 +1,65 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Locate and extract project zip (if repo root is just a zip file)
+        run: |
+          if [ ! -f "settings.gradle" ] && [ ! -f "settings.gradle.kts" ]; then
+            echo "No settings.gradle at repo root — looking for a zip to extract..."
+            ZIPFILE=$(find . -maxdepth 1 -iname "*.zip" | head -n 1)
+            if [ -z "$ZIPFILE" ]; then
+              echo "No zip file found at repo root and no settings.gradle either. Aborting."
+              exit 1
+            fi
+            echo "Found $ZIPFILE — extracting..."
+            unzip -o "$ZIPFILE" -d _extracted
+            # The zip may contain one wrapper folder (e.g. CineAI/) around the real project.
+            if [ -f "_extracted/settings.gradle" ]; then
+              PROJECT_DIR="_extracted"
+            else
+              PROJECT_DIR=$(find _extracted -maxdepth 2 -name "settings.gradle" -exec dirname {} \; | head -n 1)
+            fi
+            echo "Project root detected at: $PROJECT_DIR"
+            # Move everything up to the repo root so later steps run from ./
+            shopt -s dotglob
+            cp -r "$PROJECT_DIR"/* .
+          fi
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install required SDK platform & build-tools
+        run: |
+          sdkmanager --install "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+          yes | sdkmanager --licenses || true
+
+      - name: Set up Gradle 8.2
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.2'
+
+      - name: Build debug APK
+        run: gradle assembleDebug --stacktrace
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: CineKeyboard-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
