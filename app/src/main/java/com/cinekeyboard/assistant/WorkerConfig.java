@@ -4,5 +4,5 @@ package com.cinekeyboard.assistant;
 public class WorkerConfig {
     // TODO: replace with your deployed Cloudflare Worker URL, e.g.
     // "https://cineai-proxy.your-subdomain.workers.dev"
-    public static final String WORKER_URL = "https://cineai-proxy.YOUR-SUBDOMAIN.workers.dev";
+    public static final String WORKER_URL = "https://wandering-fire-d1d0.dimaegggpopa.workers.dev";
 }
